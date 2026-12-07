@@ -1,5 +1,5 @@
 from leer_excel import leer_excel
-
+from Metodos.metodos import minimos_cuadrados
 ruta_archivo = "DATASETS/dataset_original.xlsx"
 df = leer_excel(ruta_archivo)
 
@@ -30,5 +30,12 @@ print(muestra_minimos.to_string(index = False))
 x_spline = muestra_splines["semana_global"].tolist()
 y_spline = muestra_splines["casos_totales"].tolist()
 
-puntos_spline = list(zip(x_spline, y_spline))
 
+x_minimos = muestra_minimos["semana_global"].tolist()
+y_minimos = muestra_minimos["casos_totales"].tolist()
+
+
+
+puntos_spline = list(zip(x_spline, y_spline))
+print("Ecuación mínimos cuadrados (Guayas):")
+minimos_cuadrados(x_minimos, y_minimos, grado=1, decimales=4)

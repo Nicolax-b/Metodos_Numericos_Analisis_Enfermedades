@@ -1,4 +1,5 @@
 import numpy as np
+import sympy as sp
 def _thomas(sub, diag, sup, rhs):
     """Resuelve un sistema tridiagonal A*x = rhs con el algoritmo de Thomas.
 
@@ -66,3 +67,37 @@ def spline_cubico_natural(x, y):
     d = (M[1:] - M[:-1]) / (6.0 * h)
 
     return {"x": x, "y": y, "a": a, "b": b, "c": c, "d": d, "M": M, "n_tramos": n}
+
+def minimos_cuadrados(x_vals, y_vals, grado=1, decimales=4):
+    """Ajusta un polinomio por el método de mínimos cuadrados para los puntos (x_vals, y_vals).
+
+    Parámetros:
+    - x_vals, y_vals : listas de coordenadas (misma longitud y al menos grado + 1 puntos).
+    - grado          : grado del polinomio de ajuste (1 por defecto).
+    - decimales      : decimales para redondear los resultados impresos (4 por defecto).
+
+    Retorna la lista de coeficientes [a_0, a_1, ..., a_m] e imprime la ecuación final:
+        y = a_m*x^m + ... + a_1*x + a_0
+    """
+    if len(x_vals) != len(y_vals) or len(x_vals) < grado + 1:
+        raise ValueError("Se necesitan más puntos o listas de igual longitud.")
+
+    m = grado
+    A = [[sum(x**(k + j) for x in x_vals) for j in range(m + 1)] for k in range(m + 1)]
+    B = [sum((x**k) * y for x, y in zip(x_vals, y_vals)) for k in range(m + 1)]
+
+    sol = sp.Matrix(A).LUsolve(sp.Matrix(B))
+    coefs = [float(sol[j]) for j in range(m + 1)]
+
+    partes = []
+    for j in range(m, -1, -1):
+        c = round(coefs[j], decimales)
+        if j == 0:
+            partes.append(f"({c})")
+        elif j == 1:
+            partes.append(f"({c})*x")
+        else:
+            partes.append(f"({c})*x^{j}")
+
+    print("y = " + " + ".join(partes))
+    return coefs
