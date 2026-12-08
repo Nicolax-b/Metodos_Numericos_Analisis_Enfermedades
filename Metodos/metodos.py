@@ -1,5 +1,6 @@
 import numpy as np
 import sympy as sp
+
 def _thomas(sub, diag, sup, rhs):
     """Resuelve un sistema tridiagonal A*x = rhs con el algoritmo de Thomas.
 
