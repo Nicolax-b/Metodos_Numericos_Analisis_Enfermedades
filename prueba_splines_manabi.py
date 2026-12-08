@@ -13,8 +13,8 @@ def evaluar_tramo(spline, i, semana):
 def imprimir_polinomios(spline):
     print("\n [!] Spline cúbico natural de Manabi")
     for i in range(spline["n_tramos"]):
-        inicio = x_spline[i]
-        fin = x_spline[i+1]
+        inicio = spline["x"][i]
+        fin = spline["x"][i+1]
         a = spline["a"][i]
         b = spline["b"][i]
         c = spline["c"][i]
