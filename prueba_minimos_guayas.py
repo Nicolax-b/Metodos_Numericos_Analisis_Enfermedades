@@ -27,4 +27,4 @@ y_minimos = muestra_minimos["casos_totales"].tolist()
 
 
 print("Ecuación mínimos cuadrados (Guayas):")
-minimos_cuadrados(x_minimos, y_minimos, grado=1, decimales=4)
+minimos_cuadrados(x_minimos, y_minimos, decimales=4)

@@ -69,36 +69,33 @@ def spline_cubico_natural(x, y):
 
     return {"x": x, "y": y, "a": a, "b": b, "c": c, "d": d, "M": M, "n_tramos": n}
 
-def minimos_cuadrados(x_vals, y_vals, grado=1, decimales=4):
-    """Ajusta un polinomio por el método de mínimos cuadrados para los puntos (x_vals, y_vals).
 
-    Parámetros:
-    - x_vals, y_vals : listas de coordenadas (misma longitud y al menos grado + 1 puntos).
-    - grado          : grado del polinomio de ajuste (1 por defecto).
-    - decimales      : decimales para redondear los resultados impresos (4 por defecto).
 
-    Retorna la lista de coeficientes [a_0, a_1, ..., a_m] e imprime la ecuación final:
-        y = a_m*x^m + ... + a_1*x + a_0
-    """
-    if len(x_vals) != len(y_vals) or len(x_vals) < grado + 1:
-        raise ValueError("Se necesitan más puntos o listas de igual longitud.")
 
-    m = grado
-    A = [[sum(x**(k + j) for x in x_vals) for j in range(m + 1)] for k in range(m + 1)]
-    B = [sum((x**k) * y for x, y in zip(x_vals, y_vals)) for k in range(m + 1)]
 
-    sol = sp.Matrix(A).LUsolve(sp.Matrix(B))
-    coefs = [float(sol[j]) for j in range(m + 1)]
+def minimos_cuadrados(x_vals, y_vals, decimales=4):
+    """Ajusta una recta por mínimos cuadrados resolviendo las ecuaciones normales."""
+    x = np.asarray(x_vals, dtype=float)
+    y = np.asarray(y_vals, dtype=float)
+    n = len(x)
 
-    partes = []
-    for j in range(m, -1, -1):
-        c = round(coefs[j], decimales)
-        if j == 0:
-            partes.append(f"({c})")
-        elif j == 1:
-            partes.append(f"({c})*x")
-        else:
-            partes.append(f"({c})*x^{j}")
+    if n != len(y) or n < 2:
+        raise ValueError("Se necesitan al menos 2 puntos y listas de igual longitud.")
 
-    print("y = " + " + ".join(partes))
-    return coefs
+    # Sumatorios rápidos con NumPy
+    sum_x = np.sum(x)
+    sum_y = np.sum(y)
+    sum_x2 = np.sum(x * x)
+    sum_xy = np.sum(x * y)
+
+    # Planteamiento y resolución directa de las dos ecuaciones
+    a0, a1 = sp.symbols("a0 a1")
+    ec1 = sp.Eq(a0 * n + a1 * sum_x, sum_y)
+    ec2 = sp.Eq(a0 * sum_x + a1 * sum_x2, sum_xy)
+
+    sol = sp.solve((ec1, ec2), (a0, a1))
+    val_a0 = float(sol[a0])
+    val_a1 = float(sol[a1])
+
+    print(f"y = ({round(val_a1, decimales)})*x + ({round(val_a0, decimales)})")
+    return [val_a0, val_a1]

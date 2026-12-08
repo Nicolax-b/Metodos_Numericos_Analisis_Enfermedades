@@ -16,9 +16,6 @@ prueba = datos_provincia[datos_provincia["anio"] == 2025]
 muestra_minimos = entrenamiento[columnas].tail(8)
 
 
-print("Muestra splines cúbicos")
-print(muestra_splines.to_string(index = False))
-
 print("Muestra mínimos")
 print(muestra_minimos.to_string(index = False))
 
@@ -28,4 +25,4 @@ x_minimos = muestra_minimos["semana_global"].tolist()
 y_minimos = muestra_minimos["casos_totales"].tolist()
 
 print("Ecuación mínimos cuadrados (Manabi):")
-minimos_cuadrados(x_minimos, y_minimos, grado=1, decimales=4)
+minimos_cuadrados(x_minimos, y_minimos, decimales=4)
