@@ -74,7 +74,26 @@ def spline_cubico_natural(x, y):
 
 
 def minimos_cuadrados(x_vals, y_vals, decimales=4):
-    """Ajusta una recta por mínimos cuadrados resolviendo las ecuaciones normales."""
+    """
+    Ajusta una recta por mínimos cuadrados a un conjunto de puntos.
+
+    Calcula los sumatorios con NumPy, resuelve las ecuaciones normales con SymPy
+    para hallar y = a1*x + a0 e imprime la ecuación redondeada.
+
+    Args:
+    x_vals (list o np.ndarray): Valores en el eje x.
+    y_vals (list o np.ndarray): Valores en el eje y.
+    decimales (int): Decimales para mostrar la ecuación que son 4 por defecto.
+
+    Returns:
+    list[float]: Coeficientes [a0, a1].
+
+    Example:
+    >>> minimos_cuadrados([1, 2, 3, 4], [2, 3, 5, 6])
+    y = (1.4)*x + (0.5)
+    [0.5, 1.4]
+    
+    """
     x = np.asarray(x_vals, dtype=float)
     y = np.asarray(y_vals, dtype=float)
     n = len(x)
@@ -82,13 +101,13 @@ def minimos_cuadrados(x_vals, y_vals, decimales=4):
     if n != len(y) or n < 2:
         raise ValueError("Se necesitan al menos 2 puntos y listas de igual longitud.")
 
-    # Sumatorios rápidos con NumPy
+  
     sum_x = np.sum(x)
     sum_y = np.sum(y)
     sum_x2 = np.sum(x * x)
     sum_xy = np.sum(x * y)
 
-    # Planteamiento y resolución directa de las dos ecuaciones
+    
     a0, a1 = sp.symbols("a0 a1")
     ec1 = sp.Eq(a0 * n + a1 * sum_x, sum_y)
     ec2 = sp.Eq(a0 * sum_x + a1 * sum_x2, sum_xy)
